@@ -1,0 +1,328 @@
+.projects {
+  padding: 100px 0 80px;
+  border-top: 4px solid var(--ink);
+  position: relative;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 48px;
+  position: relative;
+}
+
+.sectionLabel {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+  letter-spacing: 0.14em;
+  align-self: flex-start;
+  padding-top: 10px;
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-align: right;
+}
+.headline em {
+  -webkit-text-stroke: 2px var(--ink);
+  color: transparent;
+  font-style: italic;
+}
+
+.sfxBg {
+  position: absolute;
+  right: 0;
+  top: -10px;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 9vw, 9rem);
+  color: var(--ink);
+  opacity: 0.04;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Project list */
+.projectList {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.projectCard {
+  background: var(--bg-panel);
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.projectCard:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: var(--shadow-xl);
+}
+
+.featured {
+  /* featured cards get slightly different treatment */
+}
+
+/* Card bar */
+.cardBar {
+  background: var(--ink);
+  color: var(--bg);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 24px;
+  border-bottom: 3px solid var(--ink);
+}
+
+.cardId {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  opacity: 0.6;
+}
+
+.cardDomain {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  flex: 1;
+}
+
+.cardStatus {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  padding: 3px 10px;
+  border: 1px solid rgba(245,240,232,0.3);
+  letter-spacing: 0.1em;
+}
+
+.cardPeriod {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  opacity: 0.6;
+}
+
+/* Card body */
+.cardBody {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 0;
+}
+
+.cardLeft {
+  padding: 32px;
+  border-right: 3px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cardType {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.cardSub {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.cardDesc {
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+.highlights {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 2px solid var(--ink-ghost);
+}
+
+.highlight {
+  display: flex;
+  gap: 10px;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.highlightBullet {
+  color: var(--ink);
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  padding-top: 2px;
+}
+
+/* Card right */
+.cardRight {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: var(--bg);
+}
+
+/* Code panel */
+.codePanel {
+  border: 3px solid var(--ink);
+  overflow: hidden;
+}
+
+.codePanelBar {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+}
+.codePanelBar i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(245,240,232,0.35);
+}
+.codePanelBar span { margin-left: 4px; opacity: 0.7; }
+
+.codeSnippet {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  padding: 14px;
+  background: #fafafa;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.stackTag {
+  padding: 4px 10px;
+  border: 2px solid var(--ink);
+  font-size: 0.68rem;
+  font-family: var(--font-mono);
+  color: var(--ink);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.links {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.linkBtn {
+  padding: 9px 20px;
+  border: 3px solid var(--ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink);
+  box-shadow: var(--shadow-hard);
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s, color 0.15s;
+}
+.linkBtn:hover {
+  background: var(--ink);
+  color: var(--bg);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.linkBtnInv {
+  padding: 9px 20px;
+  background: var(--ink);
+  color: var(--bg);
+  border: 3px solid var(--ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-hard);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.linkBtnInv:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* More CTA */
+.moreCta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px;
+  margin-top: 24px;
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow-hard);
+  background: var(--bg-panel);
+}
+
+.moreText {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+}
+
+.moreBtn {
+  padding: 10px 24px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-hard);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.moreBtn:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (max-width: 1100px) {
+  .cardBody { grid-template-columns: 1fr; }
+  .cardLeft { border-right: none; border-bottom: 3px solid var(--ink); }
+}
+
+@media (max-width: 768px) {
+  .header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .headline { text-align: left; }
+  .cardBar { flex-wrap: wrap; gap: 8px; }
+  .cardPeriod { display: none; }
+  .moreCta { flex-direction: column; gap: 14px; text-align: center; }
+}

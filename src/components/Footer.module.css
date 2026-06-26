@@ -1,0 +1,117 @@
+.footer {
+  border-top: 4px solid var(--ink);
+  padding: 60px 0 36px;
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.inner {}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 60px;
+  margin-bottom: 48px;
+  padding-bottom: 48px;
+  border-bottom: 2px solid rgba(245,240,232,0.15);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+
+.logoInv {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  letter-spacing: 0.1em;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 4px 12px;
+  border: 3px solid var(--bg);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+}
+
+.logoSub {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  background: transparent;
+  color: var(--bg);
+  border: 3px solid var(--bg);
+  border-left: none;
+  padding: 4px 10px;
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+}
+
+.tagline {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  color: var(--bg);
+}
+.tagline span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  opacity: 0.5;
+  letter-spacing: 0.08em;
+}
+
+.nav {
+  display: flex;
+  gap: 60px;
+}
+
+.navCol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.navLabel {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  opacity: 0.4;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-bottom: 4px;
+}
+
+.navLink {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: rgba(245,240,232,0.7);
+  transition: color 0.2s;
+}
+.navLink:hover { color: var(--bg); }
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.copy {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  opacity: 0.4;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 768px) {
+  .top { flex-direction: column; gap: 32px; }
+  .nav { gap: 32px; }
+  .bottom { flex-direction: column; }
+}

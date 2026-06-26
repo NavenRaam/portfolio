@@ -1,0 +1,222 @@
+.about {
+  padding: 130px 50px 80px;
+  border-top: 4px solid var(--ink);
+  position: relative;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 48px;
+  position: relative;
+}
+
+.sectionLabel {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  align-self: flex-start;
+  padding-top: 10px;
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-align: right;
+}
+.headline em {
+  -webkit-text-stroke: 2px var(--ink);
+  color: transparent;
+  font-style: italic;
+}
+
+.sfxBg {
+  position: absolute;
+  right: 0;
+  bottom: -20px;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 8rem);
+  color: var(--ink);
+  opacity: 0.04;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Comic panels */
+.comicPanel {
+  background: var(--bg-panel);
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.panelHeader {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 8px 20px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Bio panel */
+.bioContent {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Avatar */
+.avatar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.avatarInner {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  background: var(--ink);
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow-hard);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatarInitials {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  color: var(--bg);
+  letter-spacing: 0.06em;
+}
+
+.avatarDecor {
+  position: absolute;
+  inset: -8px;
+  border: 2px dashed var(--ink-ghost);
+  pointer-events: none;
+}
+
+.bioText {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.bioText p {
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+.bioText strong { color: var(--ink); font-weight: 800; }
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 3px solid var(--ink);
+}
+
+.infoItem {
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--ink-ghost);
+  border-right: 2px solid var(--ink-ghost);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.infoItem:nth-child(even) { border-right: none; }
+.infoItem:nth-last-child(-n+2) { border-bottom: none; }
+
+.infoLabel {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.infoVal {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink);
+  word-break: break-all;
+}
+a.infoVal:hover { text-decoration: underline; }
+
+/* Timeline */
+.timeline {
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.timelineItem {
+  display: grid;
+  grid-template-columns: 44px 14px 1fr;
+  gap: 0 12px;
+  align-items: start;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ink-ghost);
+  transition: padding-left 0.25s;
+}
+.timelineItem:last-child { border-bottom: none; }
+.timelineItem:hover { padding-left: 6px; }
+
+.timelineYear {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--ink-faint);
+  padding-top: 3px;
+  letter-spacing: 0.06em;
+}
+
+.timelineDot {
+  width: 10px;
+  height: 10px;
+  background: var(--bg-panel);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  margin-top: 4px;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+.timelineItem:hover .timelineDot { background: var(--ink); }
+
+.timelineTitle {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.timelineDesc {
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: 1fr; }
+  .header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .headline { text-align: left; }
+}

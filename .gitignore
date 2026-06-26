@@ -1,0 +1,5 @@
+#exclude nodemodules
+/node_modules
+#remove all the unwanted files from the build folder
+/build
+#clean gitignore with all the unwanted files and folders

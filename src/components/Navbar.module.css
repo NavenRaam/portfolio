@@ -1,0 +1,109 @@
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 20px 0;
+  transition: padding 0.3s, background 0.3s, border-bottom 0.3s;
+}
+
+.nav.scrolled {
+  padding: 12px 0;
+  background: rgba(245, 240, 232, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 3px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+.inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.logoText {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  line-height: 1;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 4px 10px;
+  border: 3px solid var(--ink);
+}
+
+.logoBadge {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  background: var(--bg);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-left: none;
+  padding: 4px 8px;
+  letter-spacing: 0.1em;
+}
+
+.links {
+  list-style: none;
+  display: flex;
+  gap: 4px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border: 2px solid transparent;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+
+.link:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: var(--shadow-hard);
+  transform: translate(-2px, -2px);
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  opacity: 0.5;
+}
+
+.cta {
+  padding: 9px 20px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-hard);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.cta:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (max-width: 768px) {
+  .inner { padding: 0 20px; }
+  .links { display: none; }
+}
