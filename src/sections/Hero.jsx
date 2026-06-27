@@ -118,7 +118,7 @@ export default function Hero() {
 
               {/* Floating tech tags */}
               <div className={styles.techTags}>
-                {['React.js', 'Next.js', 'Node.js', 'Python', 'PostgreSQL', 'React Native'].map((t, i) => (
+                {['React.js', 'Next.js', 'Node.js', 'Python', 'Java', 'PostgreSQL', 'React Native', 'NumPy', 'Pandas'].map((t, i) => (
                   <span key={i} className={styles.techTag} style={{ animationDelay: `${i * 0.25}s` }}>{t}</span>
                 ))}
               </div>

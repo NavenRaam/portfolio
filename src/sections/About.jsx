@@ -3,8 +3,6 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import styles from './About.module.css'
 
-gsap.registerPlugin(ScrollTrigger)
-
 const timeline = [
   { year: '2021', title: 'Class X — DAV School', desc: 'CBSE · MPC · 77.1%' },
   { year: '2023', title: 'Class XII — DAV School', desc: 'CBSE · MPC · 82.8%' },
@@ -17,59 +15,99 @@ const timeline = [
 ]
 
 export default function About() {
-  const sectionRef = useRef(null)
+  const sectionRef   = useRef(null)
+  const labelRef     = useRef(null)
+  const headlineRef  = useRef(null)
+  const bioPanelRef  = useRef(null)
+  const infoPanelRef = useRef(null)
+  const timelineRef  = useRef(null)
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(`.${styles.sectionLabel}`, {
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 82%' },
-        x: 10, opacity: 1, duration: 0.8, ease: 'expo.out',
-      })
-      gsap.from(`.${styles.headline}`, {
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 78%' },
-        y: 60, opacity: 1, duration: 1.1, ease: 'expo.out',
-      })
-      gsap.from(`.${styles.bioPanel}`, {
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 82%' },
-        x: -50, opacity: 1, duration: 1, ease: 'expo.out',
-      })
-      gsap.from(`.${styles.infoPanel}`, {
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 82%' },
-        x: 50, opacity: 1, duration: 1, ease: 'expo.out', delay: 0.1,
-      })
-      gsap.from(`.${styles.timelineItem}`, {
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 82%' },
-        x: -30, opacity: 1, duration: 0.7, stagger: 0.08, ease: 'expo.out',
-      })
-    }, sectionRef)
-    return () => ctx.revert()
+    // Wait a tick so DOM is ready
+    const raf = requestAnimationFrame(() => {
+      const ctx = gsap.context(() => {
+
+        // Section label
+        if (labelRef.current) {
+          gsap.from(labelRef.current, {
+            scrollTrigger: { trigger: labelRef.current, start: 'top 88%' },
+            x: -40, opacity: 0, duration: 0.8, ease: 'expo.out',
+          })
+        }
+
+        // Headline
+        if (headlineRef.current) {
+          gsap.from(headlineRef.current, {
+            scrollTrigger: { trigger: headlineRef.current, start: 'top 88%' },
+            y: 50, opacity: 0, duration: 1, ease: 'expo.out',
+          })
+        }
+
+        // Bio panel slide in from left
+        if (bioPanelRef.current) {
+          gsap.from(bioPanelRef.current, {
+            scrollTrigger: { trigger: bioPanelRef.current, start: 'top 88%' },
+            x: -50, opacity: 0, duration: 1, ease: 'expo.out',
+          })
+        }
+
+        // Info/timeline panel slide in from right
+        if (infoPanelRef.current) {
+          gsap.from(infoPanelRef.current, {
+            scrollTrigger: { trigger: infoPanelRef.current, start: 'top 88%' },
+            x: 50, opacity: 0, duration: 1, ease: 'expo.out', delay: 0.1,
+          })
+        }
+
+        // Timeline items stagger
+        if (timelineRef.current) {
+          const items = timelineRef.current.querySelectorAll('[data-timeline-item]')
+          if (items.length > 0) {
+            gsap.from(items, {
+              scrollTrigger: { trigger: timelineRef.current, start: 'top 88%' },
+              x: -24, opacity: 0, duration: 0.65, stagger: 0.07, ease: 'expo.out',
+            })
+          }
+        }
+
+      }, sectionRef)
+
+      return () => ctx.revert()
+    })
+
+    return () => cancelAnimationFrame(raf)
   }, [])
 
   return (
     <section id="about" ref={sectionRef} className={`${styles.about} section`}>
       <div className="container">
-        {/* Header */}
+
+        {/* ── Header ── */}
         <div className={styles.header}>
-          <span className={styles.sectionLabel}>// CHAPTER 01</span>
-          <h2 className={styles.headline}>About<br /><em>The Dev</em></h2>
-          <div className={styles.sfxBg}>ORIGIN!</div>
+          <span ref={labelRef} className={styles.sectionLabel}>// CHAPTER 01</span>
+          <h2 ref={headlineRef} className={styles.headline}>
+            About<br /><em>The Dev</em>
+          </h2>
+          <div className={styles.sfxBg} aria-hidden="true">ORIGIN!</div>
         </div>
 
+        {/* ── Two-column grid ── */}
         <div className={styles.grid}>
-          {/* Bio panel */}
-          <div className={`${styles.bioPanel} ${styles.comicPanel}`}>
-            <div className={styles.panelHeader}>
-              <span>PROFILE</span>
-            </div>
+
+          {/* ── Bio panel ── */}
+          <div ref={bioPanelRef} className={styles.comicPanel}>
+            <div className={styles.panelHeader}>PROFILE</div>
             <div className={styles.bioContent}>
-              {/* Avatar placeholder */}
-              <div className={styles.avatar}>
-                <div className={styles.avatarInner}>
+
+              {/* Avatar */}
+              <div className={styles.avatarWrap}>
+                <div className={styles.avatarBox}>
                   <span className={styles.avatarInitials}>NR</span>
-                  <div className={styles.avatarDecor} />
                 </div>
+                <div className={styles.avatarDecorBorder} />
               </div>
 
+              {/* Bio text */}
               <div className={styles.bioText}>
                 <p>
                   Computer Science undergraduate at <strong>SRM IST Ramapuram</strong> with a CGPA of 9.42,
@@ -87,36 +125,33 @@ export default function About() {
                 </p>
               </div>
 
+              {/* Info grid */}
               <div className={styles.infoGrid}>
-                <div className={styles.infoItem}>
-                  <span className={styles.infoLabel}>Email</span>
-                  <a href="mailto:navenraam07@gmail.com" className={styles.infoVal}>navenraam07@gmail.com</a>
-                </div>
-                <div className={styles.infoItem}>
-                  <span className={styles.infoLabel}>Phone</span>
-                  <span className={styles.infoVal}>6381392109</span>
-                </div>
-                <div className={styles.infoItem}>
-                  <span className={styles.infoLabel}>Languages</span>
-                  <span className={styles.infoVal}>English · Tamil</span>
-                </div>
-                <div className={styles.infoItem}>
-                  <span className={styles.infoLabel}>Location</span>
-                  <span className={styles.infoVal}>Chennai, India</span>
-                </div>
+                {[
+                  { label: 'Email',    val: 'navenraam07@gmail.com', href: 'mailto:navenraam07@gmail.com' },
+                  { label: 'Phone',    val: '6381392109',            href: 'tel:6381392109' },
+                  { label: 'Languages',val: 'English · Tamil',       href: null },
+                  { label: 'Location', val: 'Chennai, India',        href: null },
+                ].map((item, i) => (
+                  <div key={i} className={styles.infoItem}>
+                    <span className={styles.infoLabel}>{item.label}</span>
+                    {item.href
+                      ? <a href={item.href} className={styles.infoVal}>{item.val}</a>
+                      : <span className={styles.infoVal}>{item.val}</span>
+                    }
+                  </div>
+                ))}
               </div>
             </div>
           </div>
 
-          {/* Timeline / Journey panel */}
-          <div className={`${styles.infoPanel} ${styles.comicPanel}`}>
-            <div className={styles.panelHeader}><span>STORY ARC — EDUCATION &amp; CERTS</span></div>
-            <div ref={null} className={styles.timeline}>
+          {/* ── Timeline panel ── */}
+          <div ref={infoPanelRef} className={styles.comicPanel}>
+            <div className={styles.panelHeader}>STORY ARC — EDUCATION &amp; CERTS</div>
+            <div ref={timelineRef} className={styles.timeline}>
               {timeline.map((item, i) => (
-                <div key={i} className={styles.timelineItem}>
-                  <div className={styles.timelineYear}>
-                    <span>{item.year}</span>
-                  </div>
+                <div key={i} data-timeline-item className={styles.timelineItem}>
+                  <div className={styles.timelineYear}>{item.year}</div>
                   <div className={styles.timelineDot} />
                   <div className={styles.timelineContent}>
                     <h4 className={styles.timelineTitle}>{item.title}</h4>
@@ -126,6 +161,7 @@ export default function About() {
               ))}
             </div>
           </div>
+
         </div>
       </div>
     </section>

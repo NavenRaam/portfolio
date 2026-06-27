@@ -35,7 +35,6 @@ export default function Footer() {
 
         <div className={styles.bottom}>
           <span className={styles.copy}>© 2027 Naven Raam S · Built with React, Three.js & GSAP</span>
-          <span className={styles.copy}>Made in Chennai ♥</span>
         </div>
       </div>
     </footer>
